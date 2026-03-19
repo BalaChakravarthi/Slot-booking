@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-50;
+  }
+}
+
+* {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+@layer components {
+  .react-calendar {
+    @apply border-slate-200 bg-white text-slate-900;
+  }
+
+  .react-calendar button {
+    @apply text-slate-700;
+  }
+
+  .react-calendar__navigation button:enabled:hover,
+  .react-calendar__navigation button:enabled:focus,
+  .react-calendar__tile:enabled:hover,
+  .react-calendar__tile:enabled:focus {
+    @apply bg-slate-100 text-slate-900;
+  }
+
+  .react-calendar__month-view__weekdays {
+    @apply text-slate-500;
+  }
+
+  .react-calendar__tile--now {
+    @apply bg-sky-100 text-sky-800;
+  }
+
+  .react-calendar__tile--active {
+    @apply bg-blue-600 text-white;
+  }
+
+  .dark .react-calendar {
+    @apply border-slate-700 bg-slate-900 text-slate-50;
+  }
+
+  .dark .react-calendar button {
+    @apply text-slate-200;
+  }
+
+  .dark .react-calendar__navigation button:enabled:hover,
+  .dark .react-calendar__navigation button:enabled:focus,
+  .dark .react-calendar__tile:enabled:hover,
+  .dark .react-calendar__tile:enabled:focus {
+    @apply bg-slate-800 text-slate-50;
+  }
+
+  .dark .react-calendar__month-view__weekdays {
+    @apply text-slate-400;
+  }
+
+  .dark .react-calendar__month-view__days__day--neighboringMonth {
+    @apply text-slate-500;
+  }
+
+  .dark .react-calendar__tile--now {
+    @apply bg-sky-900/40 text-sky-100;
+  }
+
+  .dark .react-calendar__tile--active {
+    @apply bg-blue-600 text-white;
+  }
+}
